@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joshua Dubre — IT &amp; Cybersecurity</title>
+<meta name="description" content="Joshua Dubre — IT and Cybersecurity professional. Field Service Technician with a B.S. in Cybersecurity, experience in network installation, IT support, and Microsoft 365 administration.">
+<meta property="og:title" content="Joshua Dubre — IT &amp; Cybersecurity">
+<meta property="og:description" content="Field Service Technician and Cybersecurity B.S. graduate. Network installation, IT support, and hands-on troubleshooting.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0d0d;
+    --bg-panel: #0f1614;
+    --line: #1c2723;
+    --text: #d6e6df;
+    --muted: #6f8a80;
+    --green: #3dffa0;
+    --green-dim: #1f7a52;
+    --amber: #ff8a4c;
+    --danger: #ff5c5c;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(61,255,160,0.015) 0px,
+      rgba(61,255,160,0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    z-index: 999;
+  }
+
+  h1,h2,h3{ font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.01em; }
+
+  a{ color: var(--green); }
+
+  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,13,13,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height: 56px; gap: 12px; }
+  .brand{ font-size: 14px; color: var(--green); flex-shrink: 0; }
+  .brand .cursor{ display:inline-block; width:8px; height:14px; background:var(--green); margin-left:4px; animation: blink 1.1s steps(1) infinite; vertical-align: -2px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .navlinks{
+    display:flex; gap: 22px; font-size: 12px;
+    min-width: 0; overflow-x: auto; white-space: nowrap;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .navlinks::-webkit-scrollbar{ display:none; }
+  .navlinks a{ color: var(--muted); text-decoration:none; text-transform: uppercase; letter-spacing: 0.08em; transition: color .2s; flex-shrink: 0; }
+  .navlinks a:hover{ color: var(--green); }
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding: 84px 0 56px; border-bottom: 1px solid var(--line); position: relative; }
+
+  .term{
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(61,255,160,0.05);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:7px;
+    padding: 9px 12px; background:#0c1210; border-bottom:1px solid var(--line);
+  }
+  .term-bar span{ width:10px; height:10px; border-radius:50%; background:#2a3733; }
+  .term-title{ margin-left:8px; font-size:11px; color:var(--muted); }
+  .term-body{ padding: 20px 22px 26px; font-size: 13.5px; }
+  .term-body .muted{ color: var(--muted); }
+  .term-line{ white-space: pre-wrap; }
+  .prompt{ color: var(--amber); }
+  .out-green{ color: var(--green); }
+
+  .hero h1{
+    font-size: clamp(32px, 5vw, 52px);
+    margin-top: 26px;
+    color: #fff;
+  }
+  .hero h1 span{ color: var(--green); }
+  .hero .role{ margin-top: 8px; font-size: 15px; color: var(--muted); }
+  .hero .summary{ margin-top: 18px; max-width: 640px; font-size: 14.5px; color: #b9ccc3; }
+
+  .contact-row{ margin-top: 26px; display:flex; flex-wrap:wrap; gap: 14px; font-size: 12.5px; }
+  .contact-row a, .contact-row span{
+    border:1px solid var(--line); padding: 7px 12px; border-radius: 4px;
+    color: var(--text); text-decoration:none; background: var(--bg-panel);
+  }
+  .contact-row a:hover{ border-color: var(--green-dim); color: var(--green); }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  .eyebrow{
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 10px; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{ content:"//"; color: var(--green-dim); }
+  section h2{ font-size: 26px; color:#fff; margin-bottom: 34px; }
+
+  /* ---------- TIMELINE (signal trace) ---------- */
+  .trace{ position: relative; padding-left: 34px; }
+  .trace::before{
+    content:"";
+    position:absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(to bottom, var(--green) 0%, var(--green-dim) 40%, var(--line) 100%);
+  }
+  .hop{ position: relative; padding-bottom: 40px; }
+  .hop:last-child{ padding-bottom: 0; }
+  .hop::before{
+    content:"";
+    position:absolute; left: -34px; top: 4px;
+    width: 16px; height:16px; border-radius:50%;
+    background: var(--bg);
+    border: 2px solid var(--green);
+    box-shadow: 0 0 10px rgba(61,255,160,0.5);
+  }
+  .hop-id{ font-size: 11px; color: var(--green-dim); letter-spacing: 0.1em; }
+  .hop-title{ font-size: 17px; color: #fff; margin-top: 4px; font-family:'Space Grotesk',sans-serif; }
+  .hop-meta{ font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .hop-meta .co{ color: var(--amber); }
+  .hop ul{ margin-top: 12px; padding-left: 18px; }
+  .hop li{ font-size: 13.5px; color: #c3d4cc; margin-bottom: 7px; }
+  .hop li::marker{ color: var(--green-dim); }
+
+  /* ---------- PROJECT ---------- */
+  .card{
+    background: var(--bg-panel); border:1px solid var(--line); border-radius: 8px;
+    padding: 26px 26px 22px; transition: border-color .2s, transform .2s;
+  }
+  .card:hover{ border-color: var(--green-dim); transform: translateY(-2px); }
+  .card-head{ display:flex; justify-content:space-between; align-items:flex-start; gap: 16px; flex-wrap:wrap; }
+  .card h3{ font-size: 18px; color:#fff; }
+  .status-pill{
+    font-size: 10.5px; text-transform:uppercase; letter-spacing:.08em;
+    border:1px solid var(--green-dim); color: var(--green); padding: 4px 9px; border-radius: 20px;
+    white-space:nowrap;
+  }
+  .card p{ margin-top: 12px; font-size: 13.5px; color:#b9ccc3; max-width: 640px; }
+  .tags{ margin-top: 16px; display:flex; flex-wrap:wrap; gap: 8px; }
+  .tag{ font-size: 11px; color: var(--muted); border:1px solid var(--line); padding: 4px 9px; border-radius: 4px; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-group{ margin-bottom: 26px; }
+  .skill-group:last-child{ margin-bottom: 0; }
+  .skill-group h4{ font-size: 12px; color: var(--amber); text-transform:uppercase; letter-spacing:.08em; margin-bottom: 12px; font-weight: 500; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size: 12.5px; padding: 6px 12px; border-radius: 4px;
+    border: 1px solid var(--line); color: var(--text); background: var(--bg-panel);
+  }
+
+  /* ---------- EDU / CERTS ---------- */
+  .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .edu-item{ margin-bottom: 22px; }
+  .edu-item:last-child{ margin-bottom:0; }
+  .edu-item .deg{ font-size: 14.5px; color:#fff; font-family:'Space Grotesk',sans-serif; }
+  .edu-item .school{ font-size: 12.5px; color: var(--amber); margin-top:2px; }
+  .edu-item .dates{ font-size: 11.5px; color: var(--muted); margin-top:2px; }
+
+  .cert-item{ display:flex; justify-content:space-between; gap:12px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+  .cert-item:last-child{ border-bottom:none; }
+  .cert-name{ color:#e6f2ec; }
+  .cert-status{ color: var(--muted); font-size: 11.5px; white-space:nowrap; }
+
+  @media (max-width: 720px){
+    .grid2{ grid-template-columns: 1fr; }
+    .navlinks{ gap: 14px; }
+    .navlinks a{ font-size: 10.5px; }
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding: 40px 0 60px; text-align:center; }
+  footer .muted{ color: var(--muted); font-size: 12px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    html{ scroll-behavior:auto; }
+  }
+
+  :focus-visible{ outline: 2px solid var(--green); outline-offset: 2px; }
+
+  /* ---------- HERO CANVAS + SPOTLIGHT ---------- */
+  #netCanvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    opacity:0.55; pointer-events:none;
+  }
+  header.hero{
+    background:
+      radial-gradient(600px circle at var(--mx,50%) var(--my,20%), rgba(61,255,160,0.09), transparent 60%);
+  }
+  header.hero .wrap{ position:relative; z-index:2; }
+
+  /* ---------- GRADIENT / GLITCH HERO TEXT ---------- */
+  .hero h1{
+    position: relative;
+    background: linear-gradient(100deg, #fff 30%, var(--green) 55%, #fff 80%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 6s linear infinite;
+  }
+  .hero h1 span{ -webkit-text-fill-color: unset; background: inherit; -webkit-background-clip: inherit; background-clip: inherit; color: inherit; }
+  @keyframes sheen{ to{ background-position: -240% 0; } }
+
+  .glitch{ display:inline-block; }
+  .glitch::before, .glitch::after{
+    content: attr(data-text);
+    position:absolute; left:0; top:0; width:100%; height:100%;
+    background: var(--bg); clip-path: inset(50% 0 50% 0);
+    -webkit-text-fill-color: initial; background-clip: initial;
+    opacity:0;
+  }
+  .glitch:hover::before{
+    color: var(--amber); background: transparent; opacity:1;
+    animation: glitch-1 .35s steps(2,end) 2;
+  }
+  .glitch:hover::after{
+    color: var(--green); background: transparent; opacity:1;
+    animation: glitch-2 .35s steps(2,end) 2;
+  }
+  @keyframes glitch-1{
+    0%{ clip-path: inset(10% 0 70% 0); transform: translate(-3px,0); }
+    50%{ clip-path: inset(60% 0 5% 0); transform: translate(3px,0); }
+    100%{ clip-path: inset(30% 0 40% 0); transform: translate(-2px,0); }
+  }
+  @keyframes glitch-2{
+    0%{ clip-path: inset(70% 0 5% 0); transform: translate(3px,0); }
+    50%{ clip-path: inset(5% 0 65% 0); transform: translate(-3px,0); }
+    100%{ clip-path: inset(45% 0 25% 0); transform: translate(2px,0); }
+  }
+
+  /* ---------- TERMINAL TYPEWRITER ---------- */
+  .term-cursor{ display:inline-block; width:7px; height:12px; background: var(--green); margin-left:2px; animation: blink 1s steps(1) infinite; vertical-align:-1px; }
+
+  /* ---------- TRAVELING SIGNAL PULSE ---------- */
+  .trace{ overflow: hidden; }
+  .trace::after{
+    content:"";
+    position:absolute; left: 3px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 14px 4px rgba(61,255,160,0.9);
+    animation: pulse-travel 5s linear infinite;
+  }
+  @keyframes pulse-travel{
+    0%{ top: 0; opacity: 0; }
+    5%{ opacity: 1; }
+    95%{ opacity: 1; }
+    100%{ top: 100%; opacity: 0; }
+  }
+  .hop::before{ animation: dot-pulse 2.4s ease-in-out infinite; }
+  @keyframes dot-pulse{
+    0%,100%{ box-shadow: 0 0 10px rgba(61,255,160,0.5); }
+    50%{ box-shadow: 0 0 20px 4px rgba(61,255,160,0.85); }
+  }
+
+  /* ---------- STRONGER CARD / CHIP HOVER ---------- */
+  .card{ position: relative; }
+  .card::before{
+    content:""; position:absolute; inset:-1px; border-radius:9px; padding:1px;
+    background: linear-gradient(120deg, var(--green), transparent 40%, var(--amber));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity:0; transition: opacity .3s;
+  }
+  .card:hover::before{ opacity:1; }
+  .card:hover{ box-shadow: 0 0 32px rgba(61,255,160,0.12); }
+
+  .chip{ transition: border-color .2s, color .2s, box-shadow .2s, transform .2s; }
+  .chip:hover{ border-color: var(--green); color: var(--green); box-shadow: 0 0 12px rgba(61,255,160,0.25); transform: translateY(-1px); }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .hop, .card, .skill-group, .edu-item, .cert-item, section h2, .eyebrow{
+    opacity: 0; transform: translateY(18px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .hop.in-view, .card.in-view, .skill-group.in-view, .edu-item.in-view, .cert-item.in-view, section h2.in-view, .eyebrow.in-view{
+    opacity: 1; transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hop, .card, .skill-group, .edu-item, .cert-item, section h2, .eyebrow{ opacity:1; transform:none; }
+    .trace::after{ display:none; }
+    .hero h1{ animation:none; background-position:0 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">jdubre@portfolio<span class="cursor"></span></div>
+    <div class="navlinks">
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="netCanvas"></canvas>
+  <div class="wrap">
+    <div class="term">
+      <div class="term-bar">
+        <span></span><span></span><span></span>
+        <div class="term-title">session — /home/jdubre</div>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span> <span class="type-target" data-text="whoami">whoami</span></div>
+        <div class="term-line out-green"><span class="type-target" data-text="joshua_dubre — it &amp; cybersecurity professional">joshua_dubre — it &amp; cybersecurity professional</span></div>
+        <div class="term-line" style="margin-top:8px;"><span class="prompt">$</span> <span class="type-target" data-text="status">status</span></div>
+        <div class="term-line muted"><span class="type-target" data-text="link established · uptime: field-proven · cert in progress: comptia network+">link established · uptime: field-proven · cert in progress: comptia network+</span><span class="term-cursor"></span></div>
+      </div>
+    </div>
+
+    <h1 class="glitch" data-text="Joshua Dubre">Joshua <span>Dubre</span></h1>
+    <div class="role">Field Service Technician &amp; Cybersecurity B.S. — Jordan, AR</div>
+    <p class="summary">Reliable IT and cybersecurity professional with a Bachelor's degree in Cybersecurity, currently installing, provisioning, and troubleshooting fiber, broadband, and wireless networks in the field. Background spans IT support, Microsoft 365 administration, network configuration, and hands-on project coordination — holds a PC Repair and Network Technician certification and is preparing for CompTIA Network+.</p>
+
+    <div class="contact-row">
+      <a href="mailto:joshdubre@yahoo.com">joshdubre@yahoo.com</a>
+      <span>+1 770 545 3276</span>
+      <span>Jordan, AR 72519</span>
+      <a href="https://www.linkedin.com/in/joshua-dubre-019b86230" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">work experience</div>
+    <h2>Traceroute — career path</h2>
+
+    <div class="trace">
+
+      <div class="hop">
+        <div class="hop-id">HOP 01 · CURRENT</div>
+        <div class="hop-title">Field Service Technician</div>
+        <div class="hop-meta"><span class="co">MasTec Advanced Technologies</span> · Mountain Home, AR · April 2026 – Present</div>
+        <ul>
+          <li>Installed, configured, troubleshot, and maintained communication networks, including fiber optic, broadband, and wireless infrastructure for residential and commercial customers.</li>
+          <li>Performed end-to-end network installations — running cabling, terminating connections, splicing, testing signal quality, and activating internet, TV, and phone service.</li>
+          <li>Led a project provisioning and installing Gateway 6 and Gateway 6e modems across a portfolio of vacation rental properties, replacing outdated modem/router combos and verifying full connectivity before handoff.</li>
+          <li>Diagnosed and resolved complex connectivity, performance, and service-related issues in the field, minimizing downtime and maintaining high customer satisfaction.</li>
+          <li>Collaborated with project teams, supervisors, and engineering staff while reading and interpreting network diagrams, blueprints, and work orders.</li>
+        </ul>
+      </div>
+
+      <div class="hop">
+        <div class="hop-id">HOP 02</div>
+        <div class="hop-title">Project Manager</div>
+        <div class="hop-meta"><span class="co">The Grill at Whispering Woods &amp; Cabins</span> · Jordan, AR · August 2025 – March 2026</div>
+        <ul>
+          <li>Managed projects from procurement through commissioning.</li>
+          <li>Planned, designed, and scheduled phases for large projects.</li>
+          <li>Coordinated with cross-functional teams to resolve project issues and mitigate risks.</li>
+        </ul>
+      </div>
+
+      <div class="hop">
+        <div class="hop-id">HOP 03</div>
+        <div class="hop-title">Subcontractor</div>
+        <div class="hop-meta"><span class="co">Shepherd's Rock LLC</span> · North Myrtle Beach, SC · April 2023 – July 2025</div>
+        <ul>
+          <li>Completed diverse tasks including basic home wiring, drywall, framing, sprinkler systems, pavers, painting, and insulation.</li>
+          <li>Opened and closed the job site daily and assisted the supervisor with day-to-day operations.</li>
+        </ul>
+      </div>
+
+      <div class="hop">
+        <div class="hop-id">HOP 04</div>
+        <div class="hop-title">IT Support (Part-Time)</div>
+        <div class="hop-meta"><span class="co">Locklear Interiors, Inc.</span> · Roswell, GA · October 2019 – March 2023</div>
+        <ul>
+          <li>Ran day-to-day IT operations, including password resets and support for Microsoft 365 and Outlook.</li>
+          <li>Provided remote support via RemotePC to diagnose and resolve technical issues for off-site employees.</li>
+          <li>Set up and configured computers, printers, and scanners for employees.</li>
+        </ul>
+      </div>
+
+      <div class="hop">
+        <div class="hop-id">HOP 05</div>
+        <div class="hop-title">Fulfillment Associate / Customer Service</div>
+        <div class="hop-meta"><span class="co">Lowe's Home Improvement</span> · Alpharetta, GA · April 2022 – December 2022</div>
+        <ul>
+          <li>Pulled and staged online orders for customer pickup, ensuring timely and accurate fulfillment.</li>
+          <li>Answered phone calls and processed returns, resolving issues efficiently.</li>
+        </ul>
+      </div>
+
+      <div class="hop">
+        <div class="hop-id">HOP 06</div>
+        <div class="hop-title">Car Washer / Detailer</div>
+        <div class="hop-meta"><span class="co">Car Spa, Inc.</span> · Roswell, GA · April 2019 – August 2021</div>
+        <ul>
+          <li>Earned Employee of the Month recognition for outstanding performance and attention to detail.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">field project</div>
+    <h2>Featured project</h2>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Gateway 6 / 6e Fleet Provisioning</h3>
+        <span class="status-pill">completed</span>
+      </div>
+      <p>Led a project provisioning and installing Gateway 6 and Gateway 6e modems across a portfolio of vacation rental properties — replacing outdated modem/router combos and verifying full connectivity before handoff to ensure every property came online with a clean, tested signal.</p>
+      <div class="tags">
+        <span class="tag">Network Provisioning</span>
+        <span class="tag">Signal Testing</span>
+        <span class="tag">Fiber / Broadband</span>
+        <span class="tag">Project Coordination</span>
+        <span class="tag">Customer Handoff</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">capabilities</div>
+    <h2>Skills</h2>
+
+    <div class="skill-group">
+      <h4>IT &amp; Networking</h4>
+      <div class="chip-row">
+        <span class="chip">Computer Networking</span>
+        <span class="chip">Network Support &amp; Troubleshooting</span>
+        <span class="chip">Networking Equipment Troubleshooting</span>
+        <span class="chip">Cisco ISE</span>
+        <span class="chip">Ticketing System Support</span>
+        <span class="chip">Microsoft 365 &amp; Outlook</span>
+        <span class="chip">Azure</span>
+        <span class="chip">AWS</span>
+        <span class="chip">Technical Documentation</span>
+        <span class="chip">Problem Management</span>
+        <span class="chip">IT Support</span>
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">C++</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h4>Field &amp; Hands-on</h4>
+      <div class="chip-row">
+        <span class="chip">Electrical Wiring</span>
+        <span class="chip">Power &amp; Hand Tools</span>
+        <span class="chip">Carpentry &amp; Remodeling</span>
+        <span class="chip">Adobe Photoshop</span>
+        <span class="chip">Video Editing</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h4>Professional</h4>
+      <div class="chip-row">
+        <span class="chip">Attention to Detail</span>
+        <span class="chip">Organizational Skills</span>
+        <span class="chip">Written &amp; Verbal Communication</span>
+        <span class="chip">Teamwork</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">background</div>
+    <h2>Education &amp; certifications</h2>
+
+    <div class="grid2">
+      <div>
+        <div class="edu-item">
+          <div class="deg">Bachelor's Degree, Cybersecurity</div>
+          <div class="school">University of North Carolina at Pembroke</div>
+          <div class="dates">August 2023 – December 2025</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">Associate's Degree, Cybersecurity</div>
+          <div class="school">Gwinnett Technical College</div>
+          <div class="dates">August 2020 – May 2023</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">High School Diploma</div>
+          <div class="school">Independence High School</div>
+          <div class="dates">August 2018 – May 2020</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="cert-item">
+          <span class="cert-name">PC Repair and Network Technician</span>
+          <span class="cert-status">Gwinnett Tech · Feb 2023</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">CompTIA Network+</span>
+          <span class="cert-status">In progress</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Valid Driver's License</span>
+          <span class="cert-status">Active</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">connection</div>
+    <h2 style="margin-bottom:14px;">Let's connect</h2>
+    <p class="muted">Authorized to work in the US for any employer.</p>
+    <div class="contact-row" style="justify-content:center; margin-top:20px;">
+      <a href="mailto:joshdubre@yahoo.com">joshdubre@yahoo.com</a>
+      <span>+1 770 545 3276</span>
+      <span>Jordan, AR 72519</span>
+      <a href="https://www.linkedin.com/in/joshua-dubre-019b86230" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Scroll reveal ---- */
+  var revealEls = document.querySelectorAll('.hop, .card, .skill-group, .edu-item, .cert-item, section h2, .eyebrow');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  /* ---- Hero spotlight follows cursor ---- */
+  var hero = document.querySelector('header.hero');
+  if(hero && !reduceMotion){
+    hero.addEventListener('mousemove', function(e){
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  }
+
+  /* ---- Typewriter for terminal lines ---- */
+  var typeTargets = document.querySelectorAll('.type-target');
+  if(!reduceMotion){
+    typeTargets.forEach(function(el){ el.textContent = ''; });
+    var i = 0;
+    function typeNext(){
+      if(i >= typeTargets.length) return;
+      var el = typeTargets[i];
+      var full = el.getAttribute('data-text');
+      var c = 0;
+      var iv = setInterval(function(){
+        el.textContent = full.slice(0, c+1);
+        c++;
+        if(c >= full.length){
+          clearInterval(iv);
+          i++;
+          setTimeout(typeNext, 180);
+        }
+      }, 18);
+    }
+    setTimeout(typeNext, 300);
+  }
+
+  /* ---- Network graph canvas in hero ---- */
+  var canvas = document.getElementById('netCanvas');
+  if(canvas && !reduceMotion){
+    var ctx = canvas.getContext('2d');
+    var nodes = [];
+    var NODE_COUNT = 46;
+    var W, H, DPR;
+
+    function resize(){
+      var rect = hero.getBoundingClientRect();
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width; H = rect.height;
+      canvas.width = W * DPR; canvas.height = H * DPR;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+    }
+    function initNodes(){
+      nodes = [];
+      for(var n=0; n<NODE_COUNT; n++){
+        nodes.push({
+          x: Math.random()*W, y: Math.random()*H,
+          vx: (Math.random()-0.5)*0.25, vy: (Math.random()-0.5)*0.25
+        });
+      }
+    }
+    resize(); initNodes();
+    window.addEventListener('resize', function(){ resize(); });
+
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+      for(var n=0; n<nodes.length; n++){
+        var p = nodes[n];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+      }
+      for(var a=0; a<nodes.length; a++){
+        for(var b=a+1; b<nodes.length; b++){
+          var dx = nodes[a].x - nodes[b].x, dy = nodes[a].y - nodes[b].y;
+          var dist = Math.sqrt(dx*dx + dy*dy);
+          if(dist < 130){
+            ctx.strokeStyle = 'rgba(61,255,160,' + (0.16 * (1 - dist/130)) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(nodes[a].x, nodes[a].y);
+            ctx.lineTo(nodes[b].x, nodes[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+      for(var m=0; m<nodes.length; m++){
+        ctx.fillStyle = 'rgba(61,255,160,0.55)';
+        ctx.beginPath();
+        ctx.arc(nodes[m].x, nodes[m].y, 1.6, 0, Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>
